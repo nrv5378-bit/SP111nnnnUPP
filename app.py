@@ -8,7 +8,7 @@ SECRET = os.environ["WEBHOOK_SECRET"]
 API = f"https://api.telegram.org/bot{TOKEN}"
 
 SUPPORT = "@твій_нік"  # впиши свій юзернейм для підтримки
-WEBAPP_URL = "https://your-site.com"  # впиши https-адресу свого міні-застосунку
+WEBAPP_URL = "https://nrv5378-bit.github.io/sp1nUP-ap/"  # адреса міні-застосунку
 
 START_TEXT = (
     "@sp1nUP — игры с подарками и скинами 🎁\n\n"
