@@ -8,6 +8,12 @@ SECRET = os.environ["WEBHOOK_SECRET"]
 API = f"https://api.telegram.org/bot{TOKEN}"
 
 SUPPORT = "@твій_нік"  # впиши свій юзернейм для підтримки
+WEBAPP_URL = "https://your-site.com"  # впиши https-адресу свого міні-застосунку
+
+START_TEXT = (
+    "@sp1nUP — игры с подарками и скинами 🎁\n\n"
+    "Відкрий застосунок, щоб поповнити баланс"
+)
 
 app = Flask(__name__)
 
@@ -17,6 +23,14 @@ with sqlite3.connect("pay.db") as db:
 
 def tg(method, **data):
     return requests.post(f"{API}/{method}", json=data, timeout=8).json()
+
+
+def play_keyboard():
+    return {"inline_keyboard": [[{
+        "text": "🚀 Играть",
+        "web_app": {"url": WEBAPP_URL},
+        "style": "success",  # зелена кнопка
+    }]]}
 
 
 def invoice_data(n):
@@ -77,8 +91,8 @@ def webhook():
                        (p["telegram_payment_charge_id"], msg["from"]["id"], p["total_amount"]))
         tg("sendMessage", chat_id=chat, text=f"Оплачено: {p['total_amount']} зірок ✅")
     elif text.startswith("/start"):
-        tg("sendMessage", chat_id=chat,
-           text="Напиши, на скільки зірок поповнити (від 1 до 10000):")
+        tg("sendMessage", chat_id=chat, text=START_TEXT,
+           reply_markup=play_keyboard())
     elif text == "/paysupport":
         tg("sendMessage", chat_id=chat,
            text=f"Проблема з оплатою? Напиши {SUPPORT}")
