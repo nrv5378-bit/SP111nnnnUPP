@@ -7,8 +7,8 @@ TOKEN = os.environ["BOT_TOKEN"]
 SECRET = os.environ["WEBHOOK_SECRET"]
 API = f"https://api.telegram.org/bot{TOKEN}"
 
-SUPPORT = "@твій_нік"  # впиши свій юзернейм для підтримки
-WEBAPP_URL = "https://nrv5378-bit.github.io/sp1nUP-ap/"  # адреса міні-застосунку
+SUPPORT = "@твій_нік"
+WEBAPP_URL = "https://nrv5378-bit.github.io/sp1nUP-ap/"
 
 START_TEXT = (
     "@sp1nUP — ігри з подарунками та скинами 🎁\n\n"
@@ -81,7 +81,7 @@ def add_stars(user_id, amount):
 def cors(r):
     r.headers["Access-Control-Allow-Origin"] = "*"
     r.headers["Access-Control-Allow-Headers"] = "Content-Type"
-    r.headers["Access-Control-Allow-Methods"] = "POST, OPTIONS"
+    r.headers["Access-Control-Allow-Methods"] = "POST, OPTIONS, GET"
     return r
 
 
